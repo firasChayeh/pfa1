@@ -1,0 +1,50 @@
+@startuml Diagramme de Cas d'Utilisation - Dashboard Administrateur
+
+!define ACTOR class
+!define USECASE usecase
+
+' Acteur
+ACTOR "Administrateur" as Admin
+
+' Cas d'utilisation principaux
+USECASE "Se connecter au dashboard" as UC1
+USECASE "Voir les statistiques\ndu dashboard" as UC2
+USECASE "Gérer les réclamations" as UC3
+USECASE "Filtrer les réclamations" as UC4
+USECASE "Voir les détails\nd'une réclamation" as UC5
+USECASE "Mettre à jour le statut\nd'une réclamation" as UC6
+USECASE "Supprimer une réclamation" as UC7
+USECASE "Se déconnecter" as UC8
+
+' Cas d'utilisation secondaires
+USECASE "Charger les données\ndes réclamations" as UC9
+USECASE "Calculer les statistiques" as UC10
+USECASE "Valider les permissions" as UC11
+USECASE "Envoyer notification\nde mise à jour" as UC12
+
+' Relations
+Admin --> UC1
+Admin --> UC2
+Admin --> UC3
+Admin --> UC4
+Admin --> UC5
+Admin --> UC6
+Admin --> UC7
+Admin --> UC8
+
+' Relations d'inclusion
+UC1 ..> UC11 : <<include>>
+UC2 ..> UC9 : <<include>>
+UC2 ..> UC10 : <<include>>
+UC3 ..> UC9 : <<include>>
+UC4 ..> UC9 : <<include>>
+UC5 ..> UC9 : <<include>>
+UC6 ..> UC9 : <<include>>
+UC6 ..> UC12 : <<include>>
+UC7 ..> UC9 : <<include>>
+UC8 ..> UC11 : <<include>>
+
+' Relations d'extension
+UC6 ..> UC12 : <<extend>>
+
+@enduml

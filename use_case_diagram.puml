@@ -1,0 +1,71 @@
+@startuml Diagramme de Cas d'Utilisation - Tunisie Telecom
+
+!define ACTOR class
+!define USECASE usecase
+
+' Acteurs
+ACTOR "Utilisateur\n(Client)" as User
+ACTOR "Administrateur" as Admin
+
+' Cas d'utilisation pour l'utilisateur
+USECASE "Consulter la carte des agences" as UC1
+USECASE "Voir les détails d'une agence" as UC2
+USECASE "S'inscrire" as UC3
+USECASE "Se connecter" as UC4
+USECASE "Soumettre une réclamation" as UC5
+USECASE "Voir mes réclamations" as UC6
+USECASE "Se déconnecter" as UC7
+
+' Cas d'utilisation pour l'administrateur
+USECASE "Se connecter (Admin)" as UC8
+USECASE "Gérer les agences\n(CRUD)" as UC9
+USECASE "Gérer les réclamations" as UC10
+USECASE "Voir les statistiques\ndu dashboard" as UC11
+USECASE "Mettre à jour le statut\nd'une réclamation" as UC12
+USECASE "Supprimer une réclamation" as UC13
+USECASE "Se déconnecter (Admin)" as UC14
+
+' Relations pour l'utilisateur
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC7
+
+' Relations pour l'administrateur
+Admin --> UC8
+Admin --> UC9
+Admin --> UC10
+Admin --> UC11
+Admin --> UC12
+Admin --> UC13
+Admin --> UC14
+
+' Relations entre cas d'utilisation
+UC1 ..> UC2 : <<include>>
+UC4 ..> UC5 : <<include>>
+UC4 ..> UC6 : <<include>>
+UC8 ..> UC9 : <<include>>
+UC8 ..> UC10 : <<include>>
+UC8 ..> UC11 : <<include>>
+UC10 ..> UC12 : <<include>>
+UC10 ..> UC13 : <<include>>
+
+' Cas d'utilisation système (optionnel)
+USECASE "Authentifier utilisateur" as UC15
+USECASE "Valider les données" as UC16
+USECASE "Envoyer notification email" as UC17
+USECASE "Générer statistiques" as UC18
+
+' Relations système
+UC3 ..> UC15 : <<include>>
+UC4 ..> UC15 : <<include>>
+UC8 ..> UC15 : <<include>>
+UC5 ..> UC16 : <<include>>
+UC9 ..> UC16 : <<include>>
+UC12 ..> UC17 : <<include>>
+UC11 ..> UC18 : <<include>>
+
+@enduml

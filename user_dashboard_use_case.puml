@@ -1,0 +1,47 @@
+@startuml Diagramme de Cas d'Utilisation - Dashboard Utilisateur (Carte)
+
+!define ACTOR class
+!define USECASE usecase
+
+' Acteur
+ACTOR "Utilisateur\n(Client)" as User
+
+' Cas d'utilisation principaux
+USECASE "Accéder à la page carte" as UC1
+USECASE "Consulter la carte\ndes agences" as UC2
+USECASE "Voir les détails\nd'une agence" as UC3
+USECASE "Soumettre une réclamation" as UC4
+USECASE "Se connecter" as UC5
+USECASE "Se déconnecter" as UC6
+USECASE "Voir les informations\n\"À propos\"" as UC7
+
+' Cas d'utilisation secondaires
+USECASE "Charger les données\ndes agences" as UC8
+USECASE "Localiser l'agence\nsur la carte" as UC9
+USECASE "Valider les données\ndu formulaire" as UC10
+USECASE "Envoyer la réclamation" as UC11
+USECASE "Afficher les services\ndisponibles" as UC12
+USECASE "Afficher les horaires\nd'ouverture" as UC13
+
+' Relations
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC7
+
+' Relations d'inclusion
+UC1 ..> UC8 : <<include>>
+UC2 ..> UC8 : <<include>>
+UC2 ..> UC9 : <<include>>
+UC3 ..> UC12 : <<include>>
+UC3 ..> UC13 : <<include>>
+UC4 ..> UC10 : <<include>>
+UC4 ..> UC11 : <<include>>
+
+' Relations d'extension
+UC3 ..> UC4 : <<extend>>
+
+@enduml

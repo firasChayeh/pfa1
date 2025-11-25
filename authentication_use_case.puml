@@ -1,0 +1,52 @@
+@startuml Diagramme de Cas d'Utilisation - Authentification
+
+!define ACTOR class
+!define USECASE usecase
+
+' Acteurs
+ACTOR "Utilisateur\n(Client)" as User
+ACTOR "Administrateur" as Admin
+
+' Cas d'utilisation principaux
+USECASE "S'inscrire" as UC1
+USECASE "Se connecter" as UC2
+USECASE "Se connecter\n(Admin)" as UC3
+USECASE "Se déconnecter" as UC4
+USECASE "Se déconnecter\n(Admin)" as UC5
+
+' Cas d'utilisation secondaires
+USECASE "Valider les données\nd'inscription" as UC6
+USECASE "Créer un compte\nutilisateur" as UC7
+USECASE "Vérifier les\nidentifiants" as UC8
+USECASE "Générer un token\nJWT" as UC9
+USECASE "Valider le token\nJWT" as UC10
+USECASE "Vérifier les\npermissions admin" as UC11
+USECASE "Supprimer la session" as UC12
+
+' Relations pour l'utilisateur
+User --> UC1
+User --> UC2
+User --> UC4
+
+' Relations pour l'administrateur
+Admin --> UC3
+Admin --> UC5
+
+' Relations d'inclusion
+UC1 ..> UC6 : <<include>>
+UC1 ..> UC7 : <<include>>
+UC2 ..> UC8 : <<include>>
+UC2 ..> UC9 : <<include>>
+UC3 ..> UC8 : <<include>>
+UC3 ..> UC9 : <<include>>
+UC3 ..> UC11 : <<include>>
+UC4 ..> UC10 : <<include>>
+UC4 ..> UC12 : <<include>>
+UC5 ..> UC10 : <<include>>
+UC5 ..> UC12 : <<include>>
+
+' Relations d'extension
+UC2 ..> UC10 : <<extend>>
+UC3 ..> UC10 : <<extend>>
+
+@enduml
